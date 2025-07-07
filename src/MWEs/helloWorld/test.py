@@ -23,7 +23,7 @@ white = 1
 
 #https://docs.micropython.org/en/latest/library/machine.SPI.html
 # SPI configuration
-spi = SPI(2, baudrate=20000000, polarity=0, phase=0, sck=sck, mosi=mosi)
+spi = SPI(2, baudrate=2000000, polarity=0, phase=0, sck=sck, mosi=mosi)
 
 # E-Paper display initialization
 e = epaper7in5_V3.EPD(spi, cs, dc, rst, busy)

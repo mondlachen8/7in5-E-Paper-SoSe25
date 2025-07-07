@@ -2,7 +2,6 @@ import framebuf
 from machine import Pin, SPI
 import gc
 import epaper7in5_V3
-#import random
 from logger import time_logger
 
 # Dummy display class for manipulation of framebuffer
