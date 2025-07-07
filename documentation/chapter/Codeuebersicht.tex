@@ -1,0 +1,40 @@
+\chapter*{Codeübersicht}
+\addcontentsline{toc}{chapter}{Codeübersicht}
+
+Aller Code liegt im Ordner \textit{src}.
+Ich habe ein Modul  \textit{logger} geschrieben, in das ich die Logging-Funktion \textit{log\_func} von Serdyuk und Wüst (2025), \textit{timer} und \textit{time\_logger} ausgelagert habe. Diese Funktionen sind sehr hilfreich beim Debuggen und Analysieren der Laufzeiten einzelner Funktionen/Methoden.
+\section*{src/MWEs}\label{sec:MWEs}
+In \textit{src/MWEs} habe ich drei verschiedene \gls{mwes} abgelegt,
+die helfen sollen, sich in den Code einzuarbeiten und ihn zu verstehen.\\
+Ein Beispiel dient zum Darstellen von Text auf dem \gls{epd}, eines zum Darstellen eines Stundenplans
+und eines zum Darstellen eines Schachbrettmusters.
+\section*{src}
+Wenn man den Code der einzelnen Dateien der \gls{mwes} nachvollziehen kann, wird auch der Gesamtcode unter \textit{src/} verständlich sein.\\
+Mit den Dateien, die im Folgenden nicht aufgeführt sind, habe ich nicht gearbeitet, aber sie dennoch der Vollständigkeit halber mit in das Repository genommen, falls man sich mit anderen Ansätzen beschäftigen will (\textit{new\_my\_display}) oder weiterarbeiten mag (\textit{image\_bytes.bin}). Für weitergehende Arbeiten habe ich auch den auskommentierten Code in den Dateien unter \textit{src/} stehen gelassen.
+\subsection*{boot.py}
+Diese Datei wird bei jedem Start ausgeführt.
+Da im vorliegenden Code alle zentralen Anweisungen in test.py implementiert sind, ist boot.py leer.
+\subsection*{epaper7in5\_V3.py}
+Der Treiber für das \gls{epd} implementiert eine Klasse \textit{EPD}, die das \gls{epd} repräsentiert.
+Hierüber kann auf das \gls{epd} zugegriffen werden. 
+Zu Anfang werden alle nötigen Befehle in Konstanten gespeichert.\\
+Von zentraler Bedeutung ist, dass epaper7in5\_V3.py mit \textit{display\_frame()} frames auf dem \gls{epd} darstellen kann.\\
+\subsection*{logger.py}\label{subsec:logger}
+In diese Datei habe ich hilfreiche Funktionen zum Debuggen und Auswerten der Laufzeiten ausgelagert.\\
+\textit{log\_func} gibt beim Start einer Methode/Funktion ihren Namen auf der Konsole aus.\\
+\textit{timer} gibt nach Durchlauf einer Methode/Funktion die benötigte Laufzeit auf der Konsole aus und \textit{time\_logger} macht beides.\\
+Diese Funktionen sind als Dekoratoren geschrieben, sodass sie mit\\
+@\textit{name\_der\_logging-Funktion} vor der Definition einer Funktion, die geloggt werden soll, einfach auf sie angewendet wird.
+\subsection*{my\_display.py}
+Mit \textit{my\_display.py} wird der Zugriff auf das \gls{epd} abstrahiert und es werden Methoden wie \textit{display\_text} oder \textit{draw\_table} angeboten.\\
+Bei \textit{display\_text} habe ich die Textposition zu Testzwecken zufällig generiert.
+\subsection*{myfont.py}
+In \textit{myfont.py} ist der VERDANAB.TTF Zeichensatz hinterlegt.\\
+Er enthält keine Umlaute.
+\subsection*{test.py}
+Dies ist die Test-Datei, die die zentralen Anweisungen enthält und gestartet werden muss.\\
+Wenn man ein grundlegendes Verständnis für den Code entwickelt hat, kann man hiermit eigene Versuche machen.
+\subsection*{writer.py}
+Diese Datei sorgt für die Darstellung von Text in einem FrameBuffer, um ihn über\\
+\textit{epaper7in5\_V3.py} auf dem \gls{epd} darzustellen.
+

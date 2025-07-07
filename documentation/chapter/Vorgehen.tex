@@ -1,0 +1,27 @@
+\chapter*{Vorgehen}
+\addcontentsline{toc}{chapter}{Vorgehen}
+\section*{Einrichtung}\label{sec:Einrichtung}
+\begin{enumerate}
+\item thonny installieren (Kommandozeile: pip install thonny)
+\item thonny starten (Kommandozeile: thonny)
+\item esptool auf thonny installieren unter Tools/Manage Packages
+\item esptool auf Laptop installieren (Kommandozeile: pip install esptool)
+\item Microcontroller mit E-Paper verbinden und per Micro-USB-Kabel mit dem Laptop
+\item Microcontroller in thonny auswählen unter Run/Configure Interpreter...
+\begin{enumerate}
+\item[5.1] unter \textit{Which kind of interpreter should Thonny use for running your code?}: \textit{MicroPython (ESP32)} auswählen
+\item[5.2] unter Port sollte automatisch etwas stehen wie \textit{USB-Enhanced-SERIAL CH343 @ COM5}
+\item[5.3] ggf. MicroPython auf MicroController installieren unter: \textit{Install or update MicroPython (esptool)}
+\end{enumerate}
+\item[] \gls{mwe} zur Textdarstellung:
+\item von \textit{src/MWEs} boot.py, test.py, epaper7in5\_V3.py, my\_display.py, logger.py, writer.py, myfont.py auf MicroController ziehen
+\item test.py öffnen $\rightarrow$ auf Run klicken - Es wird \glqq Hello World!\grqq{} an einer zufälligen Position auf das Display geschrieben (dauert ca. 5min).
+\end{enumerate}
+\newpage
+\section*{Arbeitsprozess}
+Zu Beginn meiner Arbeit beschäftigte ich mich mit den Arbeiten aus den vorangegangenen Semestern und stellte fest, dass nur wenige mit einem ESP32 und MicroPython gearbeitet hatten, genau genommen nur Serdyuk und Wüst (2025).\\
+Ich begann ihren Code anzuschauen, nachzuvollziehen und auszuprobieren. Er lief nicht.\\
+Leider fiel mir nicht von selbst auf, dass mir ein anderes \gls{epd}-Modell (7.5inch) zur Verfügung gestellt worden war als das, womit meine Vorgänger gearbeitet hatten und erst Prof. Dr. Huhn machte mich nach einiger Zeit darauf aufmerksam.\\
+Daraufhin gab er mir Beispielcode für das 7.5inch \gls{epd}, der größtenteils so im Repository dieses Projekts zu finden ist. Dieser hatte viele Parallelen zum Code für das 4.2inch \gls{epd}, allerdings gab es doch auch Unterschiede. Ein großes Problem war, dass jeglicher Befehl um etwas auf dem \gls{epd} auszugeben etwa 5min für die Ausführung brauchte. Dadurch war es sehr mühselig, Code auszuprobieren und es fiel mir sehr schwer, den Code im Detail zu verstehen. Daher entschied ich mich, ihn in leicht verständliche \gls{mwes} \textit{(siehe \nameref{sec:MWEs})} zu unterteilen und eine Anleitung \textit{(siehe \nameref{sec:Einrichtung})} für erste sichtbare Erfolge zu schreiben, damit man ihn sich leichter erarbeiten kann.\\
+Da ich mich ursprünglich mit der Optimierung der Treiber beschäftigen wollte, implementierte ich zusätzlich zur zum Debuggen genutzten \textit{log\_func} Funktion von Serdyuk und Wüst (2025) eine \textit{timer} und \textit{time\_logger} Funktion \textit{(siehe \nameref{subsec:logger})}, um die Laufzeiten von Methoden untersuchen und vergleichen zu können.\\
+Zu weiteren Schritten, wie Partial Updates, bin ich aufgrund der Einarbeitungs-Schwierigkeiten nicht gekommen. Die Umsetzung dessen könnte Inhalt zukünftiger Projekte sein.
