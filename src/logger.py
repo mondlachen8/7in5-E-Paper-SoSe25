@@ -20,3 +20,12 @@ def log_func(func):
         return func(*args, **kwargs)
 
     return wrapper
+
+def time_logger(func):
+    def wrapper(*args, **kwargs):
+        print(f"{func.__name__}()")
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} took: ",time.time()-start," seconds.")
+        return result
+    return wrapper

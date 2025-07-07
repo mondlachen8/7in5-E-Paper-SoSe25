@@ -1,7 +1,6 @@
 #https://docs.micropython.org/en/latest/library/machine.SPI.html
 #https://files.waveshare.com/upload/8/8c/7.5inch-e-paper-b-v3-specification.pdf
-#evtl. hilfreich: https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board
-#kleiner Test für erste sichtbare Erfolge
+#small test for first success with text
 import framebuf
 from machine import Pin, SPI
 from writer import Writer

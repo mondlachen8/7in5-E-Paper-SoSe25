@@ -1,0 +1,38 @@
+#https://docs.micropython.org/en/latest/library/machine.SPI.html
+#https://files.waveshare.com/upload/8/8c/7.5inch-e-paper-b-v3-specification.pdf
+#small test for first success with timetable
+import framebuf
+from machine import Pin, SPI
+import gc
+import epaper7in5_V3
+import my_display
+
+print("Los geht's")
+sck = Pin(13)
+dc = Pin(27)
+cs = Pin(15)
+busy = Pin(25)
+rst = Pin(26)
+mosi = Pin(14)
+
+black = 0
+white = 1
+
+#https://docs.micropython.org/en/latest/library/machine.SPI.html
+# SPI configuration
+spi = SPI(2, baudrate=20000000, polarity=0, phase=0, sck=sck, mosi=mosi)
+
+# E-Paper display initialization
+e = epaper7in5_V3.EPD(spi, cs, dc, rst, busy)
+e.init()
+
+e.clear()
+
+w = 800
+h = 480
+x = 0
+y = 0
+
+
+buf = my_display.draw_table(w,h,e)
+e.display_frame(buf)
