@@ -31,12 +31,12 @@ def draw_table(w,h,e):
     # height of each cell
     cell_height = 60
     
-    # Characters of vertical line
+    # Drawing vertical line
     for x in range(0, w + 1, cell_width):
         #dd.vline(x,0,h,black)
         fb.vline(x, 0, h, black)
     
-    # Characters of horizontal line
+    # Drawing horizontal line
     for y in range(0, h + 1, cell_height):
         #dd.hline(0,y,w,black)
         fb.hline(0, y, w, black)
