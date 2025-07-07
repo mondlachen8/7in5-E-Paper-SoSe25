@@ -33,7 +33,7 @@
 \indexsetup{level=\chapter*,toclevel=chapter}
 
 \makenoidxglossaries
-\loadglsentries{glossary_and_acronyms.tex}
+\loadglsentries{glossary_and_acronyms}
 \setacronymstyle{long-short}
 \begin{document}
 
@@ -70,7 +70,8 @@
 
 \printindex \clearpage
 
-\printnoidxglossary[title=Glossar] \clearpage
+\printnoidxglossary[title=Glossar, toctitle=Glossar]
+\printnoidxglossary[type=\acronymtype, toctitle=Akronyme] \clearpage
 
 \defbibfilter{scientific}{
 	type=article or
