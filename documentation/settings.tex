@@ -1,6 +1,15 @@
 %Dokumentenklasse "scrbook" - Erweitert um den Verweis auf die Verzeichnisse und Texteigenschaften
 \documentclass[chapterprefix=true, 12pt, a4paper, oneside, parskip=half, listof=totoc, bibliography=totoc, numbers=noendperiod]{scrbook}
 
+% zum Durchstreichen falscher/obsoleter Abbildungen mit \begin{cross}...\end{cross}
+\usepackage[many]{tcolorbox}
+\newtcolorbox{cross}{blank,breakable,parbox=false,
+  overlay={\draw[red,line width=5pt] (interior.south west)--(interior.north east);
+    \draw[red,line width=5pt] (interior.north west)--(interior.south east);}}
+    
+% zum Durchstreichen von falschem/obsoletem Text
+\usepackage[normalem]{ulem}
+
 % Ränder (Standard bottom ca. 52mm anbzüglich von ca. 4mm für die nach oben rechts gewanderte Seitenzahl)
 %Anpassung der Seitenränder
 \usepackage[bottom=32mm,left=25mm,right=25mm]{geometry}

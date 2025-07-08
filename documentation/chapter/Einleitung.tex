@@ -4,16 +4,26 @@
 Unter der Leitung von Prof. Dr. Alexander Huhn haben sich bereits einige Studierenden mit dem Thema \gls{epd} beschäftigt. Die großen Ziele sind die Darstellung von Messwerten im Mobile Lab und die Digitalisierung der Raumpläne der HTW, die direkt außen vor den Räumen hängen. Diese sollen automatisch aktualisiert werden, was die Arbeit des Ausdruckens neuer Raumpläne erübrigt und außerdem die Information über kurzfristige Änderungen ermöglicht.\\
 Es wurden bereits Treiber für 4.2inch \gls{epd} geschrieben, die Partial Updates ermöglichen,
 also stromsparendes Updaten nur im benötigten Bereich.\\
-In diesem Projekt geht es darum, auch mit einem 7.5inch \gls{epd} arbeiten zu können und zu schauen, wie gut die geschriebenen Treiber funktionieren. Dieses \gls{epd} ist größer und verfügt über mehr Speicherplatz als das 4.2inch \gls{epd} mit 520kB (vgl. Serdyuk \& Wüst, 2025) :
+In diesem Projekt geht es darum, auch mit einem 7.5inch \gls{epd} arbeiten zu können und zu schauen, wie gut die geschriebenen Treiber funktionieren. Dieses EPD ist größer \sout{und verfügt über mehr Speicherplatz als das 4.2inch \gls{epd} mit 520kB (vgl. Serdyuk \& Wüst, 2025) :}
+%\begin{cross}
 \begin{figure}[h]
   \center
-  \includegraphics[scale=1]{"resources/Speicher_ESP_SoSe25"}
+  \begin{tikzpicture}
+    \node[inner sep=0pt] (img) at (0,0) {\includegraphics[width=0.4\textwidth]
+    {"resources/Speicher_ESP_SoSe25"}};
+    % Durchstreichen
+    \draw[red, line width=2pt] (-3.5,2.5) -- (3.5,-2.5);
+    \draw[red, line width=2pt] (-3.5,-2.5) -- (3.5,2.5);
+  \end{tikzpicture}  
+  
+  %\includegraphics[scale=1]{"resources/Speicher_ESP_SoSe25"}
   \caption{Speicherplatz 7.5inch EPD}
   \caption*{private Aufnahme (Screenshot)}
   \label{fig:Speicher}
 \end{figure}
+%\end{cross}
 \\
-Dadurch bietet es mehr Darstellungsmöglichkeiten.\newpage
+\sout{Dadurch bietet es mehr Darstellungsmöglichkeiten.}\footnote{\textit{Anmerkung:} Der durchgestrichene Inhalt stimmt so nicht. Der Wert in der Abbildung bezieht sich auf den ESP32, den eigentlich auch meine Vorgänger nutzten.} \newpage
 Als Ausgangsgrundlage für diese Arbeit dient hauptsächlich der großzügig von Prof. Dr. Alexander Huhn zur Verfügung gestellte Code und folgendes Projekt aus dem Vorsemester:\\
 \begin{itemize}
   \item[-] e-ink-display-wise-2024-25 von Daniil Serdyuk und Daniel Wüst
